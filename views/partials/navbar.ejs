@@ -1,0 +1,38 @@
+<nav class="navbar navbar-dark navbar-expand-lg" style="background:#4f46e5;">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/dashboard">
+            <i class="bi bi-shield-lock-fill me-2"></i>RBAC System
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/dashboard"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/records-view"><i class="bi bi-collection me-1"></i>Records</a>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center gap-3">
+                <span class="text-white opacity-75 small">
+                    <i class="bi bi-person-circle me-1"></i><%= user.empName %>
+                    &nbsp;|&nbsp;
+                    <% if (user.role === 'admin') { %>
+                        <span class="badge bg-danger">admin</span>
+                    <% } else if (user.role === 'manager') { %>
+                        <span class="badge bg-warning text-dark">manager</span>
+                    <% } else { %>
+                        <span class="badge bg-secondary">employee</span>
+                    <% } %>
+                </span>
+                <form action="/logout" method="POST" class="m-0">
+                    <button type="submit" class="btn btn-sm btn-outline-light">
+                        <i class="bi bi-box-arrow-right me-1"></i>Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</nav>
